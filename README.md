@@ -161,6 +161,11 @@ check didn't match them. I fixed the check to normalise those characters.
 **Evaluation page**
 ![Evaluation page](docs/screenshots/05_evaluation_page.png)
 
+**Evaluation page, retrieval only (no LLM).** I ran this to see how much the prompt actually matters. With
+only the similarity threshold, 1 of 5 out-of-dataset questions gets refused (20%), so most of the refusing is
+done by the grounding prompt.
+![Retrieval only](docs/screenshots/06_evaluation_retrieval_only.png)
+
 ## Running the tests
 
 To regenerate the test report:
