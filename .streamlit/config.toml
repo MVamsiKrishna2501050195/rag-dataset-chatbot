@@ -1,0 +1,11 @@
+[browser]
+gatherUsageStats = false
+
+[server]
+headless = true
+port = 8501
+address = "127.0.0.1"  # only reachable from this computer
+
+[theme]
+base = "light"
+primaryColor = "#1f4e8c"
