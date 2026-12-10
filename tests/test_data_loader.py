@@ -59,8 +59,8 @@ def test_unsupported_extension_raises():
 
 def test_bundled_dataset_loads_cleanly():
     cleaned, report = load_dataset(DEFAULT_DATASET_PATH)
-    assert report.original_rows == 54
+    assert report.original_rows == 65
     assert report.duplicate_rows_removed == 2
     assert report.empty_rows_removed == 2
-    assert report.final_rows == 50
+    assert report.final_rows == 61
     assert cleaned["id"].is_unique

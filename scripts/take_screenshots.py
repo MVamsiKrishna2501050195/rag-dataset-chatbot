@@ -14,9 +14,9 @@ OUT_DIR = Path(__file__).resolve().parents[1] / "docs" / "screenshots"
 ANSWER_TIMEOUT_MS = 90_000
 
 QUESTIONS = (
-    ("01_factual_answer_with_sources.png", "How much is tuition per year?"),
-    ("02_paraphrased_answer.png", "Am I allowed to have my car on campus as a freshman?"),
-    ("03_out_of_dataset_refusal.png", "Does Northbridge have a medical school?"),
+    ("01_factual_answer_with_sources.png", "How many students are admitted to the Computer Engineering program?"),
+    ("02_paraphrased_answer.png", "How many PCs does the smaller software lab have?"),
+    ("03_out_of_dataset_refusal.png", "How much does summer school cost?"),
 )
 
 

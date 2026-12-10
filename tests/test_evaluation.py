@@ -33,7 +33,7 @@ def test_refusing_an_answerable_question_is_not_grounded(faq_df, embedder):
 
 def test_unicode_hyphens_and_spaces_still_match_expected_keywords(faq_df, embedder):
     case = EvalCase("How much is tuition?", "factual", "", ("1",), ("test-optional", "38,400 per"), False)
-    reply = "Northbridge is test‑optional; tuition is $38,400 per year [1]."
+    reply = "The program is test‑optional; tuition is $38,400 per year [1]."
     [result] = run_evaluation(_pipeline(faq_df, embedder), [case], FakeLLM(reply), 2, 0.3)
     assert result.grounded
 

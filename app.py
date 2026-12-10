@@ -15,7 +15,7 @@ from rag.llm import LLMError  # noqa: E402
 from rag.ui_state import build_llm, dataset_label, load_pipeline_or_stop, sidebar_settings  # noqa: E402
 
 load_dotenv()
-st.set_page_config(page_title="College FAQ RAG Chatbot", page_icon="🎓", layout="wide")
+st.set_page_config(page_title="University FAQ RAG Chatbot", page_icon="🎓", layout="wide")
 
 
 def render_sources(sources, retrieved) -> None:
@@ -37,7 +37,7 @@ def main() -> None:
     pipeline = load_pipeline_or_stop()
     llm = build_llm(settings)
 
-    st.title("🎓 College FAQ Chatbot")
+    st.title("🎓 Çukurova CENG FAQ Chatbot")
     report = pipeline.report
     st.caption(
         f"Answers come **only** from `{dataset_label()}` "

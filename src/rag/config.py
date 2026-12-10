@@ -3,7 +3,7 @@
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_DATASET_PATH = PROJECT_ROOT / "data" / "college_faq.csv"
+DEFAULT_DATASET_PATH = PROJECT_ROOT / "data" / "cukurova_ceng_faq.csv"
 DEFAULT_TEST_CASES_PATH = PROJECT_ROOT / "data" / "test_questions.json"
 
 # Exact refusal sentence required by the assignment brief.

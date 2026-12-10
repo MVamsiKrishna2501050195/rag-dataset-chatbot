@@ -1,0 +1,66 @@
+id,category,question,answer
+2231,Program,What is the history of the Computer Engineering program?,"The Computer Engineering program has been accepting students since 2006, with a history of about 19 years"
+2160,Program,How many students are admitted to the program?,75 students are admitted to the Computer Engineering program
+2127,Program,How many mandatory courses are there in Computer Engineering?,There are 36 mandatory courses in the Computer Engineering program
+2141,Program,When can students take elective courses?,Students can take elective courses in semesters 5-8
+3042,Program,What's the non-departmental course quota?,Students must take 4 non-departmental elective courses to meet graduation requirements
+22061,Program,Total non-departmental elective ECTS?,Total non-departmental electives are 12 ECTS (3 ECTS each x 4 semesters).
+22168,Program,What percentage are elective courses?,Elective courses constitute 26.67% of the total (64 ECTS out of 240 ECTS).
+21532,Program,What's the total credits for 1st year?,The total credits for 1st year is 60 ECTS.
+3231,Program,What's the total course credits required in the fourth year?,"In 4th year (7th and 8th semesters) a total of 60 ECTS credits must be completed, distribution is left to the student"
+5135,Program,"I've been talking to other seniors and they mentioned something about getting the graduation thesis in spring. My experience so far has been pretty smooth with coursework, but I want to make sure I'm on track.","Sounds like you're hearing the right info! Based on what you've shared, you should be able to take your graduation thesis in spring semester of 4th grade, assuming you don't have any excuse."
+7364,Program,What's the deal with prerequisite GPA requirements for higher level coursework?,"The prerequisite GPA requirement is straightforward - you need a minimum 3.0 GPA to access upper semester courses, as outlined in the academic regulations."
+2212,Internship,What is the internship requirement for graduation?,Students must complete 2 internships of 20 working days each to fulfill graduation requirements
+21238,Internship,Both internships same summer?,"You can arrange the timing yourself, but remember you need at least 3 days per internship and SSI won't process 2 insurance transactions in the same month."
+5876,Internship,internship rpt submission - when & where,When: Summer internships = 1 month from Fall sem start. Semester internships = 1 month from next sem start. Where: Dept Internship Officer. Check Dept Web page for exact deadline.
+3151,Grading,What's the difference between FG and FF?,"FF is failing after taking the exam, FG is not taking the exam at all, both reflect as 0.00 in average"
+3173,Grading,What should a student with DD do?,"If you get DD, you should get high grades from other courses to raise your GPA above 2.00"
+3192,Grading,What's my GPA if I get CC in all courses?,"If you get CC in all courses, your GPA will be 2.00 and you can graduate"
+3211,Grading,What's the difference between BB and BA?,"BB has 3.00 coefficient, BA has 3.50, BA shows higher success"
+3303,Grading,What's the letter grade equivalent of CB?,CB grade with 2.50 points corresponds to C+ or B- range
+20074,Grading,"hey, when do profs need to submit our midterm grades?",Hey! They need to get them in 1 week before finals kick off - it's a university regulation thing.
+21854,Courses,What's the ECTS credit for ML course?,The ECTS credit for Introduction to Machine Learning (CEN426) course is 6.
+21935,Courses,How many ECTS credits is Cyber Security?,Cyber Security (CEN464) is 6 ECTS credits.
+22246,Courses,How many ECTS credits is Algo I?,Algorithms and Programming I (CEN111) is 4 ECTS credits.
+22376,Courses,DS's ECTS credit rating?,CEN213 (Data Structures) holds 5 ECTS credit rating.
+22356,Courses,What ECTS reward for OOP?,The ECTS reward for Object Oriented Programming (CEN201) is 5.
+21644,Courses,When is Diff Eq taken and credits?,Differential Equations is taken in 2nd year with 4 credits.
+21660,Courses,When is Theory taken and credits?,Theory of Computation is taken in 3rd year with 5 credits.
+21811,Courses,Which year is CG and how many ECTS?,Computer Graphics is an elective in 3rd year and has 5 ECTS.
+21711,Courses,Which year is NLP and how many ECTS?,Natural Language Processing is an elective in 4th year and has 6 ECTS.
+21695,Courses,Which year is Python and how many ECTS?,Python Programming is an elective in 4th year and has 6 ECTS.
+22202,Courses,Which course has 3-1 format?,Only Probability and Statistics has the 3-1 format.
+22218,Courses,What's the T+U value for Internet Programming?,Internet Programming has a T+U value of 3-2.
+22294,Courses,How many ECTS credits is Linear Algebra?,Linear Algebra (CEN125) is 5 ECTS credits.
+2299,Graduate,How long is the Computer Engineering master's program?,The Computer Engineering master's program is a 2-year program
+2312,Graduate,How many ECTS must be completed for graduation?,120 ECTS must be completed for graduation from the master's program
+2350,Graduate,What is the minimum ALES score for Computer Engineering MSc?,The minimum ALES score for Computer Engineering MSc is 55 (quantitative)
+2351,Graduate,Which exams are accepted instead of ALES?,GRE score of 610 or GMAT score of 450 are accepted instead of ALES
+2522,Graduate,Are minimum passing scores the same for both programs?,"No, MSc requires minimum 65 points while PhD requires minimum 70 points"
+2560,Graduate,Are test validity periods different for Computer Engineering MSc and PhD?,"No, all exams are valid for 5 years in both Computer Engineering programs"
+6969,Graduate,I think PhD programs are around 4-5 years but I'm not really sure? Could you confirm the actual duration?,You're close with your estimate! The actual duration for PhD programs is 4 years.
+6456,Graduate,"masters grad requirements - need info on credits, ECTS, thesis, etc.","Masters graduation requirements: minimum seven courses (successful), seminar work, thesis study. Credits: 21 total, 42 ECTS. Note: Specialized Field Courses, Scientific Research Techniques and Publication Ethics Course and Seminar excluded from credit count."
+15043,Staff,what's the academic staff count? including RAs and all faculty ranks?,"Academic staff count including all ranks and RAs: 19 total. Breakdown: 5 professors, 2 associate professors, 5 doctoral lecturers, 9 research assistants. This covers all academic personnel from entry-level RAs to full professors."
+2752,Staff,What is Elif Emel FIRAT's email?,Dr. Öğr. Üyesi Elif Emel FIRAT's email is eefirat@cu.edu.tr
+13958,Staff,"Hi, could you please provide Ramazan's email contact information?",Of course! You can contact Ramazan through his email address at rcoban@cu.edu.tr. This should help you get in touch with him directly.
+14026,Staff,fatih prof contact info - need email addr,Email addresses: Prof. Dr. Mehmet Fatih Akay → mfakay@cu.edu.tr | Assoc. Prof Fatih Abut → fabut@cu.edu.tr. Both are active university email accounts.
+2929,Labs,What's the total laboratory capacity in the department?,The Computer Engineering department has 6 laboratory facilities in total: 3 dedicated to undergraduate education and 3 for graduate studies
+2831,Labs,Which labs are for undergraduate students?,"Undergraduate students use Digital Electronics, Software 1, and Software 2 laboratories"
+2942,Labs,Which is the smaller-scale software lab?,Software 1 is the smaller-scale software laboratory with 45 computers
+2851,Labs,Where are programming courses held in Computer Engineering?,"Programming courses (Algorithms and Programming, Data Structures, Object-Oriented Programming) are held in Software Lab 2"
+2979,Labs,What's the equipment diversity in Control and Automation Lab?,"The lab has 4 different systems: liquid tank system, robot arm, modular servo system, and digital pendulum control system"
+9297,Labs,Good afternoon. I would like to inquire about the location of Yazilim Lab. -1 as I have a scheduled laboratory session there.,Good afternoon. Software Lab.-1 is located on the 1st floor in the Computer Engineering Department building. This information should help you locate the laboratory for your scheduled session.
+16030,Labs,"hey, yazılım 2 labını bulamıyorum help",No worries! Software Lab.-2 is located opposite the Computer Engineering Department building. You'll find it easily once you spot the main department building.
+11696,Summer School,Can you give me the exact email address for document submission and confirm whether physical signature submission is required for summer school applications?,"The exact email address is cengsummerschool@gmail.com, and no, physical signature submission is not required. It is sufficient to send your requested documents completely to this email address."
+12933,Summer School,summer school credit limits?,"You can take max 3 courses in summer school, no credit hour restrictions."
+15006,Summer School,"Hey, so I bombed a couple classes this semester... is summer school a thing here?","Don't worry, it happens! Summer school is totally available - it's a concentrated 7-8 week program during summer months. You'll need to pay for it, but it's completely your choice whether to take it."
+12307,Summer School,I would like to request information regarding the institutional policies for cross-university summer course enrollment.,"According to institutional summer school regulations, cross-university course enrollment is permitted for students. The standard policy requires that participating universities be located within the same geographical city. However, due to the implementation of distance learning modalities during the pandemic period, students may now enroll in courses offered by universities located in different cities as well."
+13038,Summer School,"So like... they don't actually tell you personally about summer school stuff, right?","Right, they don't tell you personally. The summer school commission just posts everything on the website, and that online posting is considered your official notification."
+16548,Contact,"So if I wanted to mail something to the department, where would it go exactly?","Any mail to the department goes to ÇÜ Bilgisayar müh. Balcalı Sarıçam Adana, 01330 Sarıçam/Adana."
+4687,Contact,hey what's the email for çukurova uni?,Hey! The email for Çukurova University is ogrenci@cu.edu.tr
+4780,Contact,"Hello, could you please help me find the contact number for Çukurova University Engineering Faculty Dean's Office?",Of course! The Engineering Faculty Dean's Office can be reached at (322) 338 70 50 - (322) 338 63 57. They should be able to assist you with any administrative matters.
+4657,Contact,I'm trying to reach Çukurova University but can't find their contact info anywhere. I need to ask about admission requirements and I'm getting really frustrated searching online.,I'd recommend calling their main line at +90 322 338 60 84 - they should be able to direct you to the right department for admissions.
+2212,Internship,What is the internship requirement for graduation?,Students must complete 2 internships of 20 working days each to fulfill graduation requirements
+12933,Summer School,summer school credit limits?,"You can take max 3 courses in summer school, no credit hour restrictions."
+90001,Graduate,What is the minimum ALES score for Computer Engineering MSc?,
+90002,Program,,75 students are admitted to the Computer Engineering program

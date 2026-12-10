@@ -1,7 +1,7 @@
-# RAG Chatbot for a College FAQ Dataset
+# RAG Chatbot for a University FAQ Dataset
 
 This is my submission for the RAG chatbot assignment. The chatbot answers questions only from a dataset
-(a college FAQ in CSV format). If the answer isn't in the dataset, it's supposed to say:
+(a public university FAQ dataset, saved as CSV). If the answer isn't in the dataset, it's supposed to say:
 
 > I could not find this information in the provided dataset.
 
@@ -61,16 +61,33 @@ I did three things for this:
 
 ## Dataset
 
-`data/college_faq.csv` has 54 rows of FAQs for a college called **Northbridge Institute of Technology**.
-Columns are `id, category, question, answer`, covering admissions, tuition, financial aid, housing, academics,
-campus life, policies and graduate programs.
+I used the public **Çukurova University Computer Engineering Chatbot Dataset** from Hugging Face:
+<https://huggingface.co/datasets/Naholav/cukurova_university_chatbot> (by Naholav, license CC-BY-4.0).
+It has question/answer pairs that students of Çukurova University (Adana, Turkey) ask about the Computer
+Engineering department: courses and ECTS credits, internships, grading, graduate admissions, labs, summer
+school and contact details.
 
-I made this college up on purpose. If I had used a real, well-known university, the LLM might answer from
-what it already learned in training and I couldn't tell whether the RAG part was actually working. With a
-fake college, the only way the model can get "$38,400" for tuition is by retrieving it from my file.
+The full dataset has about 22,500 rows in Turkish and English, and a lot of them are the same answer
+reworded 10+ times. That's too big and repetitive for this assignment, so I wrote
+`scripts/build_dataset.py` to pick one English row for each fact (61 rows). I also noticed some facts
+in the original don't agree with each other (for example there are two different staff counts and two
+different lab counts), so I only kept the rows that are consistent. The question and answer text is
+copied exactly; the `category` column is something I added myself.
 
-I also added some messy rows to test the cleaning step: 2 duplicate rows, 1 question without an answer and
-1 answer without a question. After cleaning, 50 rows are left.
+The result is `data/cukurova_ceng_faq.csv` with columns `id, category, question, answer`. The `id` is the
+row id from the original dataset, so every answer can be traced back to the source.
+
+A nice side effect is that it's a small department in Turkey, so the LLM can't really know things like the
+number of PCs in a lab from its training. If it answers correctly, the answer had to come from retrieval.
+
+To test the cleaning step, the script also adds 2 duplicate rows and 2 copies of real rows with one field
+missing (one without an answer, one without a question). So the CSV has 65 rows and 61 are left after cleaning.
+
+To rebuild the CSV, download `cukurova_ceng_chatbot_dataset.jsonl` from the link above and run:
+
+```powershell
+python scripts/build_dataset.py path\to\cukurova_ceng_chatbot_dataset.jsonl
+```
 
 ## How to run it
 
@@ -112,36 +129,37 @@ expected answer, the actual answer and whether it was grounded is in [docs/test_
 | Out-of-dataset questions correctly refused | 5 / 5 |
 | Answerable questions wrongly refused | 0 |
 
-The questions were 5 factual, 6 paraphrased (e.g. "dorms" instead of "on-campus housing") and 5 that aren't in
-the dataset (e.g. "Who is the president?", "What is the capital of France?").
+The questions were 5 factual, 6 paraphrased (e.g. "How many PCs does the smaller software lab have?" when the
+dataset says "computers") and 5 that aren't in the dataset. Two of those are tricky on purpose: "How much does
+summer school cost?" (the dataset only says you have to pay, not how much) and "How many ECTS credits is
+the Operating Systems course?" (it has ECTS for other courses, but not this one). The model refused both
+instead of guessing.
 
-One thing I noticed: only the France question got blocked by the similarity threshold (score 0.07). The other
-out-of-dataset questions still matched related rows with scores around 0.5 to 0.6, so it was the prompt that
-made the model refuse them. I couldn't find a threshold that separates them, since some real questions scored
-as low as 0.47.
+One thing I noticed: only the France question got blocked by the similarity threshold (score 0.14). The other
+out-of-dataset questions still matched related rows with scores around 0.4 to 0.6, so it was the prompt that
+made the model refuse them. I couldn't find a threshold that separates them, since one real question
+("Since when has the department been taking students?") only scored 0.46.
 
-On my first run I got 14/16, but when I looked at the two "wrong" ones the answers were actually right. The
-model had written `test‑optional` with a special Unicode hyphen, so my keyword check didn't match. I fixed the
-check to normalise those characters and re-ran it.
+When I was testing with my first dataset, some answers got marked wrong even though they were right, because
+the model writes some hyphens and spaces as special Unicode characters (e.g. `test‑optional`) and my keyword
+check didn't match them. I fixed the check to normalise those characters.
 
 ## Screenshots
 
-**Factual question.** The answer cites record [9], and the sources show the similarity scores.
-![Factual answer](docs/screenshots/01_factual_tuition_with_sources.png)
+**Factual question.** The answer cites record [2160], and the sources show the similarity scores.
+![Factual answer](docs/screenshots/01_factual_admitted_students.png)
 
-**Paraphrased question.** "Dorms" was matched to the housing record.
-![Paraphrased answer](docs/screenshots/04_paraphrased_dorm_cost.png)
+**Paraphrased question.** "PCs" was matched to the row that says "computers".
+![Paraphrased answer](docs/screenshots/02_paraphrased_lab_pcs.png)
 
-**Not in the dataset.** Related rows were found but the model still refused.
-![Refusal](docs/screenshots/06_refusal_medical_school.png)
+**Not in the dataset.** Related rows about summer school were found but the model still refused.
+![Refusal](docs/screenshots/03_refusal_summer_school_cost.png)
 
 **Not in the dataset, blocked by the threshold.** All scores were below 0.40 so the LLM wasn't called.
-![Threshold refusal](docs/screenshots/08_refusal_retrieval_gate_france.png)
+![Threshold refusal](docs/screenshots/04_refusal_retrieval_gate_france.png)
 
 **Evaluation page**
-![Evaluation page](docs/screenshots/09_evaluation_page.png)
-
-There are more screenshots in [docs/screenshots](docs/screenshots/).
+![Evaluation page](docs/screenshots/05_evaluation_page.png)
 
 ## Running the tests
 
@@ -171,11 +189,11 @@ rag-chatbot/
 ├── pages/1_Evaluation.py  # evaluation page
 ├── evaluate.py            # makes the test report
 ├── data/
-│   ├── college_faq.csv
+│   ├── cukurova_ceng_faq.csv
 │   └── test_questions.json
 ├── src/rag/               # the RAG code, one file per step
 ├── tests/                 # unit tests
-├── scripts/               # script to take screenshots automatically (optional)
+├── scripts/               # build_dataset.py (makes the CSV), take_screenshots.py (optional)
 ├── docs/                  # test report and screenshots
 ├── requirements.txt
 └── .env.example
@@ -187,5 +205,9 @@ rag-chatbot/
   LLM following the prompt. Smaller models might not follow it as well.
 - Each row is one chunk. If a row is very long it gets split into 180-word pieces with 30 words of overlap,
   but none of my rows are that long.
+- I only used 61 English rows out of the full dataset, so a lot of real information (Turkish rows, other
+  courses) isn't searchable. The build script could easily include more.
+- Some rows in the original dataset are written in a chatty style ("Don't panic! ...") because they were
+  made for a chatbot, so the model sometimes copies that tone.
 - The chat shows history, but every question is answered on its own, so follow-ups like "what about for
   grad students?" won't work.
